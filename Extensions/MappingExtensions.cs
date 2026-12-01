@@ -12,6 +12,14 @@ public static class MappingExtensions
         Role = user.role
     };
 
+    public static ProductoDto ToDto(this Producto producto) => new()
+    {
+        Id = producto.Id,
+        Name = producto.Name,
+        Type = producto.Type,
+        Precio = producto.Precio
+    };
+
     public static decimal Subtotal(this DetallePedido detalle) => detalle.Precio * detalle.Cantidad;
 
     public static DetallePedidoDto ToDto(this DetallePedido detalle) => new()
