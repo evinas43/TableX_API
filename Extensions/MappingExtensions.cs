@@ -9,7 +9,9 @@ public static class MappingExtensions
     {
         Id = user.id,
         Username = user.username,
-        Role = user.role
+        Role = user.role,
+        Name = user.name,
+        LastName = user.lastname
     };
 
     public static ProductoDto ToDto(this Producto producto) => new()

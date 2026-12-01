@@ -57,7 +57,9 @@ public class UserService
             {
                 username = request.Username,
                 password = BCrypt.Net.BCrypt.HashPassword(request.Password),
-                role = request.Role
+                role = request.Role,
+                name = Clean(request.Name),
+                lastname = Clean(request.LastName)
             };
 
             _db.Users.Add(user);
@@ -77,6 +79,8 @@ public class UserService
 
         user.username = request.Username;
         user.role = request.Role;
+        user.name = Clean(request.Name);
+        user.lastname = Clean(request.LastName);
 
         if (!string.IsNullOrEmpty(request.Password))
             user.password = BCrypt.Net.BCrypt.HashPassword(request.Password);
@@ -94,4 +98,8 @@ public class UserService
         _db.Users.Remove(user);
         await _db.SaveChangesAsync(ct);
     }
+
+    // Quita espacios sobrantes y guarda NULL si el texto viene vacío.
+    private static string? Clean(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

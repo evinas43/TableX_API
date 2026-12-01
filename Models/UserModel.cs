@@ -12,6 +12,10 @@
 
         public string role { get; set; }= null!;
 
+        public string? name { get; set; }
+
+        public string? lastname { get; set; }
+
         public ICollection<Pedido> Pedidos { get; set; } = new List<Pedido>();
     }
 }

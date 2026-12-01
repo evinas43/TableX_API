@@ -27,6 +27,8 @@ public class AppDbContext : DbContext
             e.Property(x => x.username).HasColumnName("username").HasColumnType("varchar(50)").HasMaxLength(50).IsUnicode(false).IsRequired();
             e.Property(x => x.password).HasColumnName("password_hash").HasColumnType("varchar(255)").HasMaxLength(255).IsUnicode(false).IsRequired();
             e.Property(x => x.role).HasColumnName("role").HasColumnType("varchar(20)").HasMaxLength(20).IsUnicode(false).IsRequired();
+            e.Property(x => x.name).HasColumnName("name").HasColumnType("nvarchar(40)").HasMaxLength(40).IsRequired(false);
+            e.Property(x => x.lastname).HasColumnName("last_name").HasColumnType("nvarchar(80)").HasMaxLength(80).IsRequired(false);
 
             e.HasIndex(x => x.username).IsUnique();
         });
